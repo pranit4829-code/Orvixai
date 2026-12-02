@@ -1,0 +1,356 @@
+
+/* =================================
+   ORVIX AI - PROFESSIONAL DESIGN
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #172033;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    background: #111827;
+    color: white;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.logo h2 {
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+.logo-icon {
+    width: 38px;
+    height: 38px;
+    background: #2563eb;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.new-chat {
+    background: #2563eb;
+    border: none;
+    padding: 13px;
+    color: white;
+    border-radius: 9px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-bottom: 35px;
+}
+
+.nav-heading {
+    color: #8792a5;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.nav-item {
+    display: block;
+    text-decoration: none;
+    color: #cbd5e1;
+    padding: 13px;
+    border-radius: 8px;
+    margin-bottom: 7px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: #26354c;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #344054;
+    padding-top: 20px;
+}
+
+.sidebar-bottom p {
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.sidebar-bottom span {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    height: 70px;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+    font-weight: bold;
+}
+
+.profile {
+    border: 1px solid #e5e7eb;
+    background: white;
+    padding: 9px 17px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* WELCOME SECTION */
+
+.welcome {
+    max-width: 900px;
+    margin: 100px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.welcome-icon {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    background: #dbeafe;
+    color: #2563eb;
+    border-radius: 20px;
+    font-size: 35px;
+    margin: 0 auto 25px;
+}
+
+.welcome h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.welcome h1 span {
+    color: #2563eb;
+}
+
+.welcome > p {
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* SUGGESTION CARDS */
+
+.suggestions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 45px 0 35px;
+    text-align: left;
+}
+
+.suggestion-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    padding: 20px;
+    border-radius: 13px;
+    transition: 0.2s;
+}
+
+.suggestion-card:hover {
+    transform: translateY(-4px);
+    border-color: #93c5fd;
+    box-shadow: 0 8px 25px #1e293b10;
+}
+
+.suggestion-card span {
+    font-size: 25px;
+}
+
+.suggestion-card h3 {
+    font-size: 15px;
+    margin: 14px 0 8px;
+}
+
+.suggestion-card p {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+/* CHAT INPUT */
+
+.chat-container {
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 1px solid #dce2eb;
+    padding: 10px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px #1e293b0a;
+}
+
+.chat-container input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 12px;
+    font-size: 15px;
+}
+
+.chat-container button {
+    width: 43px;
+    height: 43px;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.chat-container button:hover {
+    background: #1d4ed8;
+}
+
+.disclaimer {
+    margin-top: 18px;
+    font-size: 11px !important;
+    color: #94a3b8 !important;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 750px) {
+    .sidebar {
+        width: 75px;
+        padding: 15px 8px;
+    }
+
+    .logo {
+        justify-content: center;
+    }
+
+    .logo h2,
+    .nav-heading,
+    .nav-item,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .new-chat {
+        font-size: 0;
+    }
+
+    .new-chat::after {
+        content: "+";
+        font-size: 20px;
+    }
+
+    .suggestions {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        margin: 45px auto;
+    }
+
+    .welcome h1 {
+        font-size: 28px;
+    }
+
+    .topbar {
+        padding: 0 15px;
+    }
+}
+/* ORVIX CHAT HISTORY */
+
+.sidebar-chat-tools {
+    padding: 18px 14px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    color: white;
+}
+
+#newChatButton {
+    width: 100%;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+#newChatButton:hover {
+    background: #1d4ed8;
+}
+
+.sidebar-chat-tools h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: #aebbd0;
+}
+
+#chatHistory {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    border-radius: 8px;
+    background: #1e293b;
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.history-item:hover {
+    background: #334155;
+}
+
+.history-item button {
+    background: transparent;
+    color: #ff7777;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}

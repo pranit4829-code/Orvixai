@@ -1,0 +1,502 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ORVIX AI - Your Intelligent Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fc;
+            color: #172033;
+        }
+
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 254px;
+            min-width: 254px;
+            background: #111827;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 16px;
+            min-height: 100vh;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 34px;
+        }
+
+        .brand-icon {
+            background: #2563eb;
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+        }
+
+        #newChatButton {
+            width: 100%;
+            padding: 13px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 28px;
+            font-size: 14px;
+        }
+
+        #newChatButton:hover {
+            background: #1d4ed8;
+        }
+
+        .section-label {
+            font-size: 11px;
+            color: #8995aa;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .nav-section {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-item {
+            padding: 13px;
+            color: #dbe4f0;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: #27364f;
+        }
+
+        .sidebar-chat-tools {
+            margin-top: 26px;
+            flex: 1;
+            min-height: 120px;
+            overflow-y: auto;
+        }
+
+        .sidebar-chat-tools h3 {
+            font-size: 13px;
+            color: #aebbd0;
+            margin-bottom: 12px;
+        }
+
+        #chatHistory {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .history-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 10px;
+            background: #1e293b;
+            color: white;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .history-item:hover {
+            background: #334155;
+        }
+
+        .history-item button {
+            background: transparent;
+            color: #ff7777;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .sidebar-footer {
+            border-top: 1px solid #374151;
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+
+        .sidebar-footer h3 {
+            margin-bottom: 6px;
+        }
+
+        .sidebar-footer p {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            height: 70px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            font-weight: bold;
+        }
+
+        .guest-label {
+            border: 1px solid #e5e7eb;
+            border-radius: 25px;
+            padding: 10px 20px;
+            font-size: 12px;
+            font-weight: normal;
+        }
+
+        .workspace {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 35px 25px 20px;
+            min-height: calc(100vh - 70px);
+        }
+
+        .welcome {
+            width: 100%;
+            max-width: 860px;
+            text-align: center;
+            margin: 55px auto 25px;
+        }
+
+        .welcome-icon {
+            background: #dceafe;
+            color: #2563eb;
+            width: 65px;
+            height: 65px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 22px;
+            border-radius: 20px;
+            font-size: 30px;
+        }
+
+        .welcome h1 {
+            font-size: 36px;
+            margin: 0 0 15px;
+        }
+
+        .welcome h1 span {
+            color: #2563eb;
+        }
+
+        .welcome p {
+            color: #64748b;
+            margin-bottom: 48px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            text-align: left;
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 13px;
+            padding: 22px;
+        }
+
+        .feature-card .emoji {
+            font-size: 22px;
+        }
+
+        .feature-card h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 12px;
+            color: #64748b;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 860px;
+            flex: 1;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            overflow-y: auto;
+            padding: 10px 0;
+        }
+
+        .user-message,
+        .ai-message {
+            padding: 16px;
+            max-width: 90%;
+            border-radius: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .user-message {
+            align-self: flex-end;
+            background: #dbeafe;
+            color: #172033;
+        }
+
+        .ai-message {
+            align-self: flex-start;
+            background: white;
+            border: 1px solid #e5e7eb;
+            color: #172033;
+        }
+
+        .chat-composer {
+            width: 100%;
+            max-width: 860px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            padding: 10px;
+            border-radius: 15px;
+        }
+
+        #userInput {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            resize: vertical;
+            font-family: inherit;
+            font-size: 15px;
+            padding: 10px;
+            min-height: 42px;
+        }
+
+        #sendButton {
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            width: 44px;
+            height: 44px;
+            cursor: pointer;
+            font-size: 23px;
+        }
+
+        #sendButton:hover {
+            background: #1d4ed8;
+        }
+
+        #sendButton:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .disclaimer {
+            text-align: center;
+            font-size: 11px;
+            color: #94a3b8;
+            margin: 18px 0 5px;
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 190px;
+                min-width: 190px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome {
+                margin-top: 25px;
+            }
+
+            .welcome h1 {
+                font-size: 27px;
+            }
+
+            .topbar {
+                padding: 0 15px;
+            }
+        }
+    </style>
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">O</div>
+            ORVIX
+        </div>
+
+        <button id="newChatButton" type="button">
+            + New Chat
+        </button>
+
+        <div class="section-label">WORKSPACE</div>
+
+        <nav class="nav-section">
+            <a href="#" class="nav-item active">💬 AI Chat</a>
+            <a href="#" class="nav-item">📚 AI Study</a>
+            <a href="#" class="nav-item">💻 AI Coding</a>
+            <a href="#" class="nav-item">🎨 AI Images</a>
+            <a href="#" class="nav-item">🌐 Website Builder</a>
+        </nav>
+
+        <!-- CHAT HISTORY -->
+
+        <div class="sidebar-chat-tools">
+
+            <h3>RECENT CHATS</h3>
+
+            <div id="chatHistory"></div>
+
+        </div>
+
+        <!-- SIDEBAR BRANDING -->
+
+        <div class="sidebar-footer">
+            <h3>ORVIX AI</h3>
+            <p>Your intelligent workspace</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>ORVIX AI</div>
+            <div class="guest-label">Guest</div>
+        </header>
+
+
+        <section class="workspace">
+
+            <!-- WELCOME SCREEN -->
+
+            <div class="welcome">
+
+                <div class="welcome-icon">✦</div>
+
+                <h1>
+                    Welcome to <span>ORVIX</span>
+                </h1>
+
+                <p>
+                    Your intelligent AI assistant.
+                    What would you like to create today?
+                </p>
+
+                <div class="feature-grid">
+
+                    <div class="feature-card">
+                        <div class="emoji">📚</div>
+                        <h3>Study something</h3>
+                        <p>Learn and understand new concepts.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="emoji">💻</div>
+                        <h3>Write code</h3>
+                        <p>Build and explore programming.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="emoji">🌐</div>
+                        <h3>Build a website</h3>
+                        <p>Turn your ideas into websites.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CHAT MESSAGES -->
+
+            <div class="chat-container" aria-live="polite"></div>
+
+
+            <!-- CHAT INPUT -->
+
+            <div class="chat-composer">
+
+                <textarea
+                    id="userInput"
+                    placeholder="Ask ORVIX anything..."
+                    rows="1"
+                ></textarea>
+
+                <button id="sendButton" type="button" aria-label="Send message">
+                    ➤
+                </button>
+
+            </div>
+
+            <div class="disclaimer">
+                ORVIX can make mistakes. Verify important information.
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
